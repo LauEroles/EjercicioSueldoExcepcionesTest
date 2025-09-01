@@ -1,0 +1,52 @@
+@startuml Sueldos
+title Ejercicio Sueldos
+
+'Clases:
+class Empleado{
+-nombre:string
+-apellido:string
+-faltas:number
+-porcentajeObjetivo:number
+-bono:Bono[] 
+-categoria:Categoria
++getters y setters
+}
+
+class Categoria{
+-roles:string
+-sueldoBase:number
++getters y setters
+}
+
+class CalculadorSueldos{
+    +calcularSueldo(empleado:Empleado):number
+}
+
+abstract class Bono{
+    +abstract calcularBono(empleado:Empleado):number
+}
+
+class BonoPresentismoA{
+    +calcularBono(empleado:Empleado):number
+}
+class BonoPresentismoB{
+    +calcularBono(empleado:Empleado):number
+}
+class BonoResultado{
+    +calcularBono(empleado:Empleado):number
+}
+
+'Relaciones:
+Empleado*-r-Bono
+Empleado*-l-Categoria
+Empleado<--CalculadorSueldos
+
+
+Bono<|--BonoPresentismoA
+Bono<|--BonoPresentismoB
+
+Bono<|--BonoResultado
+
+
+
+@endluml
